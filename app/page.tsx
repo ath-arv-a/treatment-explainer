@@ -1,101 +1,98 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
+import { procedureImages } from "@/lib/procedureImages";
+import type { ProcedureKey } from "@/lib/procedureImages";
+
+const PROCEDURE_OPTIONS = Object.entries(procedureImages).map(([key, val]) => ({
+  value: key as ProcedureKey,
+  label: val.label,
+}));
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  const [selected, setSelected] = useState<ProcedureKey | "">("");
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  const entry = selected ? procedureImages[selected] : null;
+
+  return (
+    <main className="min-h-screen bg-slate-50 flex flex-col items-center px-4 py-10">
+      <div className="w-full max-w-2xl space-y-6">
+
+        {/* Header */}
+        <div>
+          <h1 className="text-3xl font-bold text-slate-900 tracking-tight">
+            Treatment Explainer
+          </h1>
+          <p className="mt-1 text-lg text-slate-500">
+            Select a procedure to see the diagram.
+          </p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+
+        {/* Dropdown card */}
+        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-7">
+          <label
+            htmlFor="procedure"
+            className="block text-xl font-semibold text-slate-800 mb-3"
+          >
+            Procedure type
+          </label>
+          <div className="relative">
+            <select
+              id="procedure"
+              value={selected}
+              onChange={(e) => setSelected(e.target.value as ProcedureKey)}
+              className="w-full appearance-none bg-slate-50 border-2 border-slate-300 text-slate-900 text-xl rounded-2xl py-4 pl-5 pr-12 focus:outline-none focus:border-blue-500 focus:bg-white transition-colors"
+            >
+              <option value="" disabled>
+                Select a procedure…
+              </option>
+              {PROCEDURE_OPTIONS.map((p) => (
+                <option key={p.value} value={p.value}>
+                  {p.label}
+                </option>
+              ))}
+            </select>
+            <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-400">
+              <svg width="22" height="22" viewBox="0 0 20 20" fill="currentColor">
+                <path
+                  fillRule="evenodd"
+                  d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
+                  clipRule="evenodd"
+                />
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        {/* Diagram card */}
+        {entry && (
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+            <div className="px-7 py-5 border-b border-slate-100">
+              <h2 className="text-2xl font-bold text-slate-900">{entry.label}</h2>
+            </div>
+
+            {entry.imagePath && (
+              <div className="relative w-full h-80 bg-slate-50 border-b border-slate-100">
+                <Image
+                  src={entry.imagePath}
+                  alt={entry.altText}
+                  fill
+                  className="object-contain p-6"
+                  priority
+                />
+              </div>
+            )}
+
+            <div className="px-7 py-6">
+              <p className="text-[17px] leading-relaxed text-slate-700">
+                {entry.explanation}
+              </p>
+            </div>
+          </div>
+        )}
+
+      </div>
+    </main>
   );
 }
